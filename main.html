@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Night Blossoming Flowers</title>
+  <!-- Link local CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="not-loaded">
+  <h1>Welcome to the Magical Night Garden</h1>
+
+  <!-- Container for dynamic flower HTML -->
+  <div id="content"></div>
+
+  <!-- Load flower HTML dynamically -->
+  <script>
+    fetch('html/index.html')  // path to your flower HTML
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('content').innerHTML = html;
+        // Trigger CSS animations after content is loaded
+        document.body.classList.remove('not-loaded');
+      })
+      .catch(err => console.error('Error loading flower HTML:', err));
+  </script>
+
+  <!-- Load local JS for flower animation -->
+  <script src="js/app.js"></script>
+</body>
+</html>
